@@ -29,7 +29,7 @@ in
   in
     mode:
       lib.pipe (readDir path) [
-        (lib.filterAttrs (_: type: type == "regular"))
+        (lib.filterAttrs (_: type: lib.elem type ["regular" "symlink"]))
         (mapAttrs
           (ename: _: (fromEntry
             (mode == "build")

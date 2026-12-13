@@ -31,7 +31,10 @@ assert (flakeNix || archiveLock); let
   packageMetadata =
     mapAttrs (name: attrs: {
       inherit (attrs.src) narHash;
-      inherit (attrs) version packageRequires meta;
+      inherit (attrs) packageRequires meta;
+      # A package without a version header has no version attribute; the
+      # reader (data/package.nix) falls back to null in the same way.
+      version = attrs.version or null;
       # There can be packages that lack Author header, so set null in that case.
       author =
         attrs.author
